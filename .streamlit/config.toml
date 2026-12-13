@@ -1,0 +1,18 @@
+# Muted, high-performance HMI style (ISA-101): grey surfaces, one blue accent,
+# colour kept for status only (green OK, amber warning, red alarm).
+[theme]
+base = "light"
+primaryColor = "#2F5D8A"
+backgroundColor = "#E9ECEF"
+secondaryBackgroundColor = "#F5F6F7"
+textColor = "#1F2933"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

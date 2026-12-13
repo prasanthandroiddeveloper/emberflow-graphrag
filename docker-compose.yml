@@ -1,0 +1,52 @@
+# Two ways to run the ETL, both in Docker (no Python needed on your PC):
+#
+# 1) Just the Python ETL, once:
+#      docker compose run --rm etl --no-load     extract, clean, validate only
+#      docker compose run --rm etl               also load into Neo4j (needs .env)
+#
+# 2) Airflow (scheduler + UI + DAG processor in one):
+#      docker compose up -d      Open: http://localhost:8080      Stop: docker compose down
+services:
+  etl:
+    build: .
+    image: norvale-etl
+    profiles: ["etl"]                  # only runs with "docker compose run etl", not with "up"
+    volumes:
+      - .:/app                         # your code and data/ folder, live from your PC
+    env_file:
+      - path: .env
+        required: false                # --no-load works without .env
+
+  # 3) Plant Copilot UI (Streamlit):
+  #      docker compose up -d --build copilot    Open: http://localhost:8501
+  #      After editing .env (e.g. adding GROQ_API_KEY): docker compose up -d --force-recreate copilot
+  copilot:
+    build: .
+    image: norvale-etl                 # same image as the ETL, different command
+    container_name: norvale-copilot
+    profiles: ["copilot"]              # starts only when named: docker compose up -d copilot
+    entrypoint: ["streamlit", "run", "app/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app                         # code edits show up on page refresh
+    env_file:
+      - path: .env
+        required: false
+
+  airflow:
+    image: apache/airflow:3.4.0
+    container_name: norvale-airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file: .env                     # NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD come from here
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"   # no login screen (local learning only)
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: "Asia/Kolkata"
+      DATA_DIR: /opt/airflow/data
+      _PIP_ADDITIONAL_REQUIREMENTS: "neo4j python-dotenv"     # quick for learning; use a custom image in production
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./data:/opt/airflow/data

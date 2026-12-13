@@ -1,0 +1,33 @@
+part_no,name,type,unit
+MTR-120,Motor 1.2 kW,assembly,pc
+MTR 200,Motor 2.0 kW,assembly,pc
+MTR-550,Motor 5.5 kW,assembly,pc
+mtr750,Motor 7.5 kW ,assembly,pc
+MTR-900,Motor 9.0 kW,assembly,pc
+RTR-100,Rotor 100,assembly,pc
+RTR-120,Rotor 120,assembly,pc
+RTR-300,Rotor 300 ,assembly,pc
+RTR-750,Rotor 750,assembly,pc
+RTR-900,Rotor 900 ,assembly,pc
+HSG 10,Pump housing small,assembly,pc
+HSG-20,Pump housing large,assembly,pc
+IMP-10,Impeller small,assembly,pc
+ imp-20 ,Impeller large,assembly,pc
+CTL-01,Controller unit,assembly,pc
+b6204,Bearing 6204,part,pc
+B-6305,Bearing 6305,part,pc
+SEAL-11,Mechanical seal 11 ,part,pc
+SHF 10,Shaft small ,part,pc
+SHF-20,Shaft large,part,pc
+WND-01,Stator winding,part,pc
+CAP-05,Capacitor 5 uF ,part,pc
+PCB-01,Control board,part,pc
+BLT-08,Bolt set M8 ,part,set
+GSK-02,Gasket ,part,pc
+RM-101,Steel bar,raw,kg
+RM-102,Cast iron,raw,kg
+RM-103,Resin ,raw,kg
+RM-104,Copper wire,raw,kg
+RM-105,Bronze ,raw,kg
+b6204,Bearing 6204,part,pc
+GSK-03,,part,pc

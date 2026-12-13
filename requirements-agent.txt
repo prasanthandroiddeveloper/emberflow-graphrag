@@ -1,0 +1,4 @@
+# Copilot agent + guardrails middleware (LangChain 1.x runs on LangGraph).
+# Kept apart from requirements.txt so the Docker layer with the base packages stays cached.
+langchain>=1.0
+langchain-groq

@@ -1,0 +1,5 @@
+product_id,part_no,part_name,qty
+PMP-120,MTR-120,Motor 1.2 kW,1
+PMP-200,MTR-200,Motor 2.0 kW,1
+pmp200,B 6204,Bearing 6204,2
+PMP-200,IMP-20,Impeller 200,two

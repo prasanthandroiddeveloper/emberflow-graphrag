@@ -1,0 +1,5 @@
+supplier_id,supplier_name,part_no,lead_days
+SUP-01,Kaveri Bearings,B-6204,5
+sup02,Deccan Precision,b6204,9
+SUP-03,Moravia Motors,MTR-200,14
+SUP-04,Ghost Supplier,B-9999,7
