@@ -23,6 +23,11 @@ A short, illustrated overview for non-developers is in
 
 ## Architecture
 
+![Enterprise architecture](docs/enterprise_architecture.png)
+
+📄 **Full architecture and setup guide (PDF):** [docs/Emberflow_Architecture.pdf](docs/Emberflow_Architecture.pdf):
+layers, end-to-end flow, step-by-step setup, every file explained, design decisions and GRC controls.
+
 ```
  Source CSVs (ERP, BOM, procurement)
         │  nightly, Airflow DAG
